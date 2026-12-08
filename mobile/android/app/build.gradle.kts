@@ -13,7 +13,7 @@ plugins {
 
 android {
     namespace = "com.velocut.editor"
-    compileSdk = System.getenv("ANDROID_COMPILE_SDK")?.toIntOrNull() ?: 36
+    compileSdk = System.getenv("ANDROID_COMPILE_SDK")?.toIntOrNull() ?: 37
     ndkVersion = System.getenv("ANDROID_NDK_VERSION") ?: "30.0.14904198"
 
     compileOptions {
@@ -24,7 +24,7 @@ android {
     defaultConfig {
         applicationId = "com.velocut.editor"
         minSdk = 24
-        targetSdk = System.getenv("ANDROID_COMPILE_SDK")?.toIntOrNull() ?: 36
+        targetSdk = System.getenv("ANDROID_COMPILE_SDK")?.toIntOrNull() ?: 37
         versionCode = flutter.versionCode
         versionName = flutter.versionName
 

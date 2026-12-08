@@ -21,7 +21,9 @@ use crate::ffmpeg_ffi::{
     vc_ffmpeg_apply_xfade_and_overlay, vc_ffmpeg_extract_frame_jpg, vc_ffmpeg_free_buffer,
     vc_ffmpeg_get_version, vc_ffmpeg_probe_file,
 };
-use crate::timeline::estimate_output_kib;
+use crate::timeline::{
+    deserialize_timeline_clips_json, estimate_output_kib, serialize_timeline_clips_json,
+};
 
 #[repr(C)]
 pub struct VcProbeOut {
@@ -219,4 +221,21 @@ pub extern "C" fn vc_get_export_progress() -> c_int {
 #[unsafe(no_mangle)]
 pub extern "C" fn vc_cancel_export() {
     cancel_current_export();
+}
+
+#[unsafe(no_mangle)]
+pub extern "C" fn vc_normalize_timeline_json(json_ptr: *const c_char) -> *mut c_char {
+    if json_ptr.is_null() {
+        return ptr::null_mut();
+    }
+    let raw = unsafe { CStr::from_ptr(json_ptr).to_string_lossy() };
+    let Ok(clips) = deserialize_timeline_clips_json(&raw) else {
+        return ptr::null_mut();
+    };
+    let Ok(normalized) = serialize_timeline_clips_json(&clips) else {
+        return ptr::null_mut();
+    };
+    CString::new(normalized)
+        .map(CString::into_raw)
+        .unwrap_or(ptr::null_mut())
 }

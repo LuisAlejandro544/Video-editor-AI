@@ -103,22 +103,24 @@ int push_decoded_frames_to_src(
         if (pkt->stream_index == video_idx) {
             if (avcodec_send_packet(dec_ctx, pkt.get()) == 0) {
                 while (avcodec_receive_frame(dec_ctx, frame.get()) == 0) {
-                    av_frame_make_writable(scaled.get());
+                    if (av_frame_make_writable(scaled.get()) < 0) return -3;
                     sws_scale(
                         to_yuv,
                         frame->data, frame->linesize, 0, dec_ctx->height,
                         scaled->data, scaled->linesize
                     );
                     scaled->pts = frame->pts;
-                    av_buffersrc_add_frame_flags(
-                        src_ctx, scaled.get(), AV_BUFFERSRC_FLAG_KEEP_REF
-                    );
+                    if (av_buffersrc_add_frame_flags(
+                            src_ctx, scaled.get(), AV_BUFFERSRC_FLAG_KEEP_REF
+                        ) < 0) {
+                        return -4;
+                    }
                 }
             }
         }
         av_packet_unref(pkt.get());
     }
-    av_buffersrc_add_frame_flags(src_ctx, nullptr, 0);
+    if (av_buffersrc_add_frame_flags(src_ctx, nullptr, 0) < 0) return -5;
     return 0;
 }
 
@@ -382,8 +384,12 @@ int32_t vc_ffmpeg_apply_xfade_and_overlay(
     ));
     if (!sws_a || !sws_b) return -21;
 
-    push_decoded_frames_to_src(fmt_a.get(), idx_a, ctx_a.get(), src_a_ctx, sws_a.get(), safe_w, safe_h);
-    push_decoded_frames_to_src(fmt_b.get(), idx_b, ctx_b.get(), src_b_ctx, sws_b.get(), safe_w, safe_h);
+    if (push_decoded_frames_to_src(fmt_a.get(), idx_a, ctx_a.get(), src_a_ctx, sws_a.get(), safe_w, safe_h) < 0) {
+        return -31;
+    }
+    if (push_decoded_frames_to_src(fmt_b.get(), idx_b, ctx_b.get(), src_b_ctx, sws_b.get(), safe_w, safe_h) < 0) {
+        return -32;
+    }
 
     AVFormatContext* raw_out = nullptr;
     if (avformat_alloc_output_context2(&raw_out, nullptr, "mp4", output_path) < 0 || !raw_out) {

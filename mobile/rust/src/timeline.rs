@@ -157,6 +157,16 @@ pub fn estimate_output_kib(duration_ms: i64, video_bitrate_mbps: i32, audio_kbps
     total_kib.round() as i64
 }
 
+/// Serializa una lista de clips de la línea de tiempo a JSON usando `serde_json`.
+pub fn serialize_timeline_clips_json(clips: &[TimelineClip]) -> Result<String, serde_json::Error> {
+    serde_json::to_string(clips)
+}
+
+/// Deserializa una línea de tiempo en JSON hacia estructuras tipadas de Rust.
+pub fn deserialize_timeline_clips_json(raw: &str) -> Result<Vec<TimelineClip>, serde_json::Error> {
+    serde_json::from_str(raw)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -204,5 +214,21 @@ mod tests {
     fn estimate_output_kib_computes_expected_size() {
         let kib = estimate_output_kib(10_000, 10, 192);
         assert!(kib > 12_000 && kib < 13_500);
+    }
+
+    #[test]
+    fn timeline_clips_roundtrip_serde_json() {
+        let clips = vec![TimelineClip {
+            id: "c_json".to_string(),
+            source_duration_ms: 5000,
+            trim_start_ms: 500,
+            trim_end_ms: 4500,
+            speed: 1.5,
+            transition_after: TransitionKind::Dissolve,
+            transition_duration_ms: 600,
+        }];
+        let json = serialize_timeline_clips_json(&clips).expect("debe serializar clips");
+        let parsed = deserialize_timeline_clips_json(&json).expect("debe deserializar clips");
+        assert_eq!(parsed, clips);
     }
 }

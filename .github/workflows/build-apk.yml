@@ -27,7 +27,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Setup Java 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -62,15 +62,22 @@ jobs:
             return 1
           }
 
-          install_latest_sdk_pkg '^platforms;android-[0-9]+$' || true
+          install_latest_sdk_pkg '^platforms;android-[0-9]+(\.[0-9]+)?$' || true
           install_latest_sdk_pkg '^build-tools;[0-9]+\.[0-9]+\.[0-9]+$' || true
           install_latest_sdk_pkg '^cmake;[0-9]+\.[0-9]+\.[0-9]+$' || true
           install_latest_sdk_pkg '^ndk;[0-9]+\.[0-9]+\.[0-9]+$' || true
 
-          PLAT_DIR="$(ls -1 "$SDK_ROOT/platforms" 2>/dev/null | grep -E '^android-[0-9]+$' | sort -V | tail -n 1)"
+          PLAT_DIR="$(ls -1 "$SDK_ROOT/platforms" 2>/dev/null | grep -E '^android-[0-9]+(\.[0-9]+)?$' | sort -V | tail -n 1)"
+          if [ -n "$PLAT_DIR" ] && [[ "$PLAT_DIR" == *.* ]]; then
+            PLAT_MAJOR="${PLAT_DIR%%.*}"
+            if [ ! -e "$SDK_ROOT/platforms/$PLAT_MAJOR" ]; then
+              ln -s "$PLAT_DIR" "$SDK_ROOT/platforms/$PLAT_MAJOR"
+            fi
+          fi
           NDK_VER="$(ls -1 "$SDK_ROOT/ndk" 2>/dev/null | grep -E '^[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)"
           CMAKE_VER="$(ls -1 "$SDK_ROOT/cmake" 2>/dev/null | grep -E '^[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)"
-          COMPILE_SDK="${PLAT_DIR#android-}"
+          COMPILE_SDK_RAW="${PLAT_DIR#android-}"
+          COMPILE_SDK="${COMPILE_SDK_RAW%%.*}"
 
           if [ -z "$COMPILE_SDK" ] || [ -z "$NDK_VER" ] || [ -z "$CMAKE_VER" ]; then
             echo "Faltan componentes SDK tras sdkmanager: COMPILE_SDK=$COMPILE_SDK NDK=$NDK_VER CMAKE=$CMAKE_VER"
