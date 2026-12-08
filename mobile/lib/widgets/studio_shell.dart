@@ -1,7 +1,7 @@
-/// Descripción del archivo:
-/// Contenedor principal con barra de navegación entre 4 pantallas separadas:
-/// Proyectos (HomeScreen), Plantillas (TemplatesScreen), Agentes (AgentsScreen)
-/// y Ajustes (SettingsScreen).
+// Descripción del archivo:
+// Contenedor principal con barra de navegación entre 4 pantallas separadas:
+// Proyectos (HomeScreen), Plantillas (TemplatesScreen), Agentes (AgentsScreen)
+// y Ajustes (SettingsScreen).
 
 import 'package:material_ui/material_ui.dart';
 

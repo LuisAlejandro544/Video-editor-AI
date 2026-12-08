@@ -1,7 +1,7 @@
-/// Descripción del archivo:
-/// Servicio asíncrono que ejecuta todas las llamadas al motor Rust y FFmpeg
-/// dentro de `Isolate.run` (equivalente en Dart a despachar trabajo pesado
-/// fuera del hilo principal de interfaz, manteniendo 60/120 FPS fluidos).
+// Descripción del archivo:
+// Servicio asíncrono que ejecuta todas las llamadas al motor Rust y FFmpeg
+// dentro de `Isolate.run` (equivalente en Dart a despachar trabajo pesado
+// fuera del hilo principal de interfaz, manteniendo 60/120 FPS fluidos).
 
 import 'dart:isolate';
 

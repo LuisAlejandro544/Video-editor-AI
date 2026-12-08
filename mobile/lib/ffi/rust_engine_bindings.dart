@@ -1,7 +1,7 @@
-/// Descripción del archivo:
-/// Enlaces directos `dart:ffi` hacia `libvelocut_engine.so` (Rust 1.100.1),
-/// incluyendo inspección de medios, extracción de capturas JPEG con FFmpeg puro
-/// y exportación de clips/transiciones `xfade` para 32 y 64 bits.
+// Descripción del archivo:
+// Enlaces directos `dart:ffi` hacia `libvelocut_engine.so` (Rust 1.100.1),
+// incluyendo inspección de medios, extracción de capturas JPEG con FFmpeg puro
+// y exportación de clips/transiciones `xfade` para 32 y 64 bits.
 
 import 'dart:ffi';
 import 'dart:io';
@@ -100,45 +100,44 @@ typedef _VcCancelExportC = Void Function();
 typedef _VcCancelExportDart = void Function();
 
 class RustEngineBindings {
-  RustEngineBindings._(this._lib)
-      : _engineVersion = _lib
+  RustEngineBindings._(DynamicLibrary lib)
+      : _engineVersion = lib
             .lookupFunction<_VcEngineVersionC, _VcEngineVersionDart>(
               'vc_engine_version',
             ),
         _freeString =
-            _lib.lookupFunction<_VcFreeStringC, _VcFreeStringDart>(
+            lib.lookupFunction<_VcFreeStringC, _VcFreeStringDart>(
               'vc_free_string',
             ),
         _probeMedia =
-            _lib.lookupFunction<_VcProbeMediaC, _VcProbeMediaDart>(
+            lib.lookupFunction<_VcProbeMediaC, _VcProbeMediaDart>(
               'vc_probe_media',
             ),
-        _extractFrameJpg = _lib
+        _extractFrameJpg = lib
             .lookupFunction<_VcExtractFrameJpgC, _VcExtractFrameJpgDart>(
               'vc_extract_frame_jpg',
             ),
         _freeBytes =
-            _lib.lookupFunction<_VcFreeBytesC, _VcFreeBytesDart>(
+            lib.lookupFunction<_VcFreeBytesC, _VcFreeBytesDart>(
               'vc_free_bytes',
             ),
-        _estimateSizeKb = _lib
+        _estimateSizeKb = lib
             .lookupFunction<_VcEstimateSizeKbC, _VcEstimateSizeKbDart>(
               'vc_estimate_output_kb',
             ),
         _startExport =
-            _lib.lookupFunction<_VcStartExportC, _VcStartExportDart>(
+            lib.lookupFunction<_VcStartExportC, _VcStartExportDart>(
               'vc_start_export',
             ),
-        _getExportProgress = _lib
+        _getExportProgress = lib
             .lookupFunction<_VcGetExportProgressC, _VcGetExportProgressDart>(
               'vc_get_export_progress',
             ),
         _cancelExport =
-            _lib.lookupFunction<_VcCancelExportC, _VcCancelExportDart>(
+            lib.lookupFunction<_VcCancelExportC, _VcCancelExportDart>(
               'vc_cancel_export',
             );
 
-  final DynamicLibrary _lib;
   final _VcEngineVersionDart _engineVersion;
   final _VcFreeStringDart _freeString;
   final _VcProbeMediaDart _probeMedia;

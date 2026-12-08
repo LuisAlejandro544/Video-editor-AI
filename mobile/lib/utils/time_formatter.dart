@@ -1,6 +1,6 @@
-/// Descripción del archivo:
-/// Utilidades puras para formatear milisegundos en códigos de tiempo de
-/// edición (MM:SS.cc) y etiquetas compactas para tarjetas de proyecto.
+// Descripción del archivo:
+// Utilidades puras para formatear milisegundos en códigos de tiempo de
+// edición (MM:SS.cc) y etiquetas compactas para tarjetas de proyecto.
 
 String formatTimecode(int milliseconds) {
   final clamped = milliseconds < 0 ? 0 : milliseconds;

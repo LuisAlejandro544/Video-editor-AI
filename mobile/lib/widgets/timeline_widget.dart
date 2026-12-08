@@ -1,7 +1,7 @@
-/// Descripción del archivo:
-/// Widget modular de línea de tiempo multipista (Video con transiciones, Audio y Texto).
-/// Permite desplazar el cabezal, seleccionar clips, configurar transiciones entre
-/// clips mediante popup y hacer zoom horizontal.
+// Descripción del archivo:
+// Widget modular de línea de tiempo multipista (Video con transiciones, Audio y Texto).
+// Permite desplazar el cabezal, seleccionar clips, configurar transiciones entre
+// clips mediante popup y hacer zoom horizontal.
 
 import 'package:material_ui/material_ui.dart';
 

@@ -1,7 +1,7 @@
-/// Descripción del archivo:
-/// Punto de entrada principal de la aplicación móvil VeloCut (Flutter 3.50.2).
-/// Inicializa el controlador de estado, el servicio de motor Rust/FFmpeg y
-/// monta el contenedor principal con tema oscuro de estudio.
+// Descripción del archivo:
+// Punto de entrada principal de la aplicación móvil VeloCut (Flutter 3.50.2).
+// Inicializa el controlador de estado, el servicio de motor Rust/FFmpeg y
+// monta el contenedor principal con tema oscuro de estudio.
 
 import 'package:material_ui/material_ui.dart';
 

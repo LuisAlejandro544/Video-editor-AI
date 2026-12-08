@@ -1,7 +1,7 @@
-/// Descripción del archivo:
-/// Barra de herramientas inferior del editor con botones táctiles y popups
-/// modales (BottomSheets) para Velocidad, Recorte, Audio, Texto y Filtros.
-/// Mantiene la interfaz limpia evitando amontonar controles en la vista principal.
+// Descripción del archivo:
+// Barra de herramientas inferior del editor con botones táctiles y popups
+// modales (BottomSheets) para Velocidad, Recorte, Audio, Texto y Filtros.
+// Mantiene la interfaz limpia evitando amontonar controles en la vista principal.
 
 import 'package:material_ui/material_ui.dart';
 

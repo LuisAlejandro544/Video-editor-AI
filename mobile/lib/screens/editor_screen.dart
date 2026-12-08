@@ -1,10 +1,10 @@
-/// Descripción del archivo:
-/// Pantalla principal del editor de video multipista.
-/// Separa claramente:
-/// 1) Barra superior con regreso, formato de lienzo (popup), Deshacer/Rehacer y Exportar.
-/// 2) Visor previo con relación de aspecto real, texto superpuesto y filtro.
-/// 3) Línea de tiempo multipista (`TimelineWidget`).
-/// 4) Barra de herramientas inferior con popups modales (`EditorToolbar`).
+// Descripción del archivo:
+// Pantalla principal del editor de video multipista.
+// Separa claramente:
+// 1) Barra superior con regreso, formato de lienzo (popup), Deshacer/Rehacer y Exportar.
+// 2) Visor previo con relación de aspecto real, texto superpuesto y filtro.
+// 3) Línea de tiempo multipista (`TimelineWidget`).
+// 4) Barra de herramientas inferior con popups modales (`EditorToolbar`).
 
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';

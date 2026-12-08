@@ -1,8 +1,8 @@
-/// Descripción del archivo:
-/// Controlador central de estado del editor (`ChangeNotifier`).
-/// Administra proyectos, historial Undo/Redo, reproducción, corte/recorte,
-/// transiciones entre clips, textos estilizados, filtros y el registro de
-/// subagentes disponibles (integrados, creados por el usuario o por el Director).
+// Descripción del archivo:
+// Controlador central de estado del editor (`ChangeNotifier`).
+// Administra proyectos, historial Undo/Redo, reproducción, corte/recorte,
+// transiciones entre clips, textos estilizados, filtros y el registro de
+// subagentes disponibles (integrados, creados por el usuario o por el Director).
 
 import 'dart:async';
 

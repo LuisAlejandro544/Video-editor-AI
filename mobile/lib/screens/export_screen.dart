@@ -1,7 +1,7 @@
-/// Descripción del archivo:
-/// Pantalla separada de Exportación.
-/// Permite elegir resolución (480p / 720p / 1080p / 4K), FPS (24 / 30 / 60),
-/// tasa de bits y ejecutar el renderizado real mediante el motor Rust + C++23 FFmpeg.
+// Descripción del archivo:
+// Pantalla separada de Exportación.
+// Permite elegir resolución (480p / 720p / 1080p / 4K), FPS (24 / 30 / 60),
+// tasa de bits y ejecutar el renderizado real mediante el motor Rust + C++23 FFmpeg.
 
 import 'dart:async';
 

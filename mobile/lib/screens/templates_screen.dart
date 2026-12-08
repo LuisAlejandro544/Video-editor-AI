@@ -1,6 +1,6 @@
-/// Descripción del archivo:
-/// Pantalla separada de "Plantillas y Formatos" para iniciar rápidamente un
-/// montaje con relación de aspecto preconfigurada (9:16, 16:9, 1:1, 4:5).
+// Descripción del archivo:
+// Pantalla separada de "Plantillas y Formatos" para iniciar rápidamente un
+// montaje con relación de aspecto preconfigurada (9:16, 16:9, 1:1, 4:5).
 
 import 'package:material_ui/material_ui.dart';
 

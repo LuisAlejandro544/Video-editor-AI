@@ -1,8 +1,8 @@
-/// Descripción del archivo:
-/// Pantalla inicial de estudio ("Proyectos").
-/// Presenta el botón principal "Nuevo Proyecto" (con popup de formato),
-/// accesos rápidos de edición básica y la lista de proyectos recientes con
-/// menú contextual para abrir, duplicar o eliminar.
+// Descripción del archivo:
+// Pantalla inicial de estudio ("Proyectos").
+// Presenta el botón principal "Nuevo Proyecto" (con popup de formato),
+// accesos rápidos de edición básica y la lista de proyectos recientes con
+// menú contextual para abrir, duplicar o eliminar.
 
 import 'package:file_picker/file_picker.dart';
 import 'package:material_ui/material_ui.dart';

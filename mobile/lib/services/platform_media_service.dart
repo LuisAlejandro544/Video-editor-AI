@@ -1,11 +1,10 @@
-/// Descripción del archivo:
-/// Servicio de plataforma Android que comunica Flutter con Kotlin (`MethodChannel`)
-/// y con el motor FFmpeg en Rust (`Isolate.run`) para extraer capturas JPEG de
-/// fotogramas de video y registrar archivos MP4 en la galería del dispositivo.
+// Descripción del archivo:
+// Servicio de plataforma Android que comunica Flutter con Kotlin (`MethodChannel`)
+// y con el motor FFmpeg en Rust (`Isolate.run`) para extraer capturas JPEG de
+// fotogramas de video y registrar archivos MP4 en la galería del dispositivo.
 
 import 'dart:convert';
 import 'dart:isolate';
-import 'dart:typed_data';
 
 import 'package:flutter/services.dart';
 

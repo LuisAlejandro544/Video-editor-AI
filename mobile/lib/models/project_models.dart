@@ -1,7 +1,7 @@
-/// Descripción del archivo:
-/// Modelos de datos inmutables para VeloCut: proyectos, clips de video,
-/// transiciones `xfade` de FFmpeg, audio, textos superpuestos, filtros,
-/// configuración de exportación y perfiles de Director + Subagentes IA.
+// Descripción del archivo:
+// Modelos de datos inmutables para VeloCut: proyectos, clips de video,
+// transiciones `xfade` de FFmpeg, audio, textos superpuestos, filtros,
+// configuración de exportación y perfiles de Director + Subagentes IA.
 
 enum AspectRatioPreset {
   vertical9x16('9:16', 9 / 16, 'Vertical'),

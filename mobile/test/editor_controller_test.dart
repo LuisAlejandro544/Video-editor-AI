@@ -1,7 +1,7 @@
-/// Descripción del archivo:
-/// Pruebas unitarias de Flutter para verificar la lógica de línea de tiempo,
-/// transiciones `xfade`, textos estilizados y registro de subagentes creados
-/// por el usuario o el Director.
+// Descripción del archivo:
+// Pruebas unitarias de Flutter para verificar la lógica de línea de tiempo,
+// transiciones `xfade`, textos estilizados y registro de subagentes creados
+// por el usuario o el Director.
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:velocut_editor/models/project_models.dart';

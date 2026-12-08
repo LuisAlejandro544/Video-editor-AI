@@ -1,8 +1,8 @@
-/// Descripción del archivo:
-/// Pantalla separada de "Agentes IA".
-/// Muestra al Director Gemini, la lista de Subagentes disponibles (sistema,
-/// creados por el Director o creados por el usuario) y un popup para que el
-/// usuario cree nuevos subagentes definiendo rol, instrucciones y herramientas.
+// Descripción del archivo:
+// Pantalla separada de "Agentes IA".
+// Muestra al Director Gemini, la lista de Subagentes disponibles (sistema,
+// creados por el Director o creados por el usuario) y un popup para que el
+// usuario cree nuevos subagentes definiendo rol, instrucciones y herramientas.
 
 import 'package:material_ui/material_ui.dart';
 

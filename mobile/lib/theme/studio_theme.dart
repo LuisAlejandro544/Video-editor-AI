@@ -1,7 +1,7 @@
-/// Descripción del archivo:
-/// Define la paleta de colores, tipografía y tema visual del estudio móvil
-/// VeloCut. Evita el minimalismo extremo ofreciendo contraste claro entre
-/// paneles, tarjetas táctiles, bordes definidos y acentos cian/coral de estudio.
+// Descripción del archivo:
+// Define la paleta de colores, tipografía y tema visual del estudio móvil
+// VeloCut. Evita el minimalismo extremo ofreciendo contraste claro entre
+// paneles, tarjetas táctiles, bordes definidos y acentos cian/coral de estudio.
 
 import 'package:material_ui/material_ui.dart';
 

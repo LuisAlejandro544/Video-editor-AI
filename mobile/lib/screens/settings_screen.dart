@@ -1,8 +1,8 @@
-/// Descripción del archivo:
-/// Pantalla separada de "Ajustes".
-/// Permite configurar resolución y FPS predeterminados, aceleración MediaCodec
-/// e inspeccionar la información técnica del motor (Flutter 3.50, Rust 1.100.1,
-/// C++23 y FFmpeg 9.1 puro) mediante un popup dedicado.
+// Descripción del archivo:
+// Pantalla separada de "Ajustes".
+// Permite configurar resolución y FPS predeterminados, aceleración MediaCodec
+// e inspeccionar la información técnica del motor (Flutter 3.50, Rust 1.100.1,
+// C++23 y FFmpeg 9.1 puro) mediante un popup dedicado.
 
 import 'package:material_ui/material_ui.dart';
 

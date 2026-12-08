@@ -1,11 +1,11 @@
-/// Descripción del archivo:
-/// Cliente orquestador del lado móvil que se comunica con el servidor Express
-/// (`/api/ai/director` y `/api/ai/subagent` con Gemini).
-/// Regla estricta de aislamiento:
-/// - Únicamente `/api/ai/director` recibe la petición original del usuario.
-/// - Cada llamada a `/api/ai/subagent` envía exclusivamente su perfil, su única
-///   misión delegada, el resumen de la línea de tiempo y capturas de pantalla
-///   si aplica, aplicando luego las acciones devueltas sobre `EditorController`.
+// Descripción del archivo:
+// Cliente orquestador del lado móvil que se comunica con el servidor Express
+// (`/api/ai/director` y `/api/ai/subagent` con Gemini).
+// Regla estricta de aislamiento:
+// - Únicamente `/api/ai/director` recibe la petición original del usuario.
+// - Cada llamada a `/api/ai/subagent` envía exclusivamente su perfil, su única
+//   misión delegada, el resumen de la línea de tiempo y capturas de pantalla
+//   si aplica, aplicando luego las acciones devueltas sobre `EditorController`.
 
 import 'dart:convert';
 import 'dart:io';

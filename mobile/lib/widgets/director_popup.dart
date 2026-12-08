@@ -1,8 +1,8 @@
-/// Descripción del archivo:
-/// Hoja modal ("Director IA") que conecta el editor móvil con Gemini.
-/// Permite redactar una petición de edición, activar envío de capturas de
-/// pantalla del video (multimodal) y visualizar paso a paso cómo el Director
-/// delega misiones aisladas a cada Subagente sin revelar la petición original.
+// Descripción del archivo:
+// Hoja modal ("Director IA") que conecta el editor móvil con Gemini.
+// Permite redactar una petición de edición, activar envío de capturas de
+// pantalla del video (multimodal) y visualizar paso a paso cómo el Director
+// delega misiones aisladas a cada Subagente sin revelar la petición original.
 
 import 'package:material_ui/material_ui.dart';
 
