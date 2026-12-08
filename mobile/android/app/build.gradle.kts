@@ -13,7 +13,7 @@ plugins {
 
 android {
     namespace = "com.velocut.editor"
-    compileSdk = 37
+    compileSdk = System.getenv("ANDROID_COMPILE_SDK")?.toIntOrNull() ?: 37
     ndkVersion = System.getenv("ANDROID_NDK_VERSION") ?: "30.0.14904198"
 
     compileOptions {
@@ -28,7 +28,7 @@ android {
     defaultConfig {
         applicationId = "com.velocut.editor"
         minSdk = 24
-        targetSdk = 37
+        targetSdk = System.getenv("ANDROID_COMPILE_SDK")?.toIntOrNull() ?: 37
         versionCode = flutter.versionCode
         versionName = flutter.versionName
 
@@ -48,7 +48,7 @@ android {
     externalNativeBuild {
         cmake {
             path = file("../../native_ffmpeg/CMakeLists.txt")
-            version = "3.22.1"
+            version = System.getenv("ANDROID_CMAKE_VERSION") ?: "3.22.1"
         }
     }
 
