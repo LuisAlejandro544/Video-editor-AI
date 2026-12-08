@@ -174,14 +174,12 @@ class HomeScreen extends StatelessWidget {
   }
 
   Future<void> _importAndCreateProject(BuildContext context) async {
-    final result = await FilePicker.platform.pickFiles(
+    final picked = await FilePicker.pickFile(
       type: FileType.video,
-      allowMultiple: false,
     );
-    if (result == null || result.files.isEmpty) {
+    if (picked == null) {
       return;
     }
-    final picked = result.files.first;
     final path = picked.path ?? '';
     final probe = await engineService.probeVideoFile(path);
 

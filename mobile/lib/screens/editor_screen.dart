@@ -151,8 +151,8 @@ class EditorScreen extends StatelessWidget {
   }
 
   Future<void> _pickAndAppendVideo(BuildContext context) async {
-    final picked = await FilePicker.platform.pickFiles(type: FileType.video);
-    if (picked == null || picked.files.isEmpty) {
+    final file = await FilePicker.pickFile(type: FileType.video);
+    if (file == null) {
       // Si el usuario cancela, ofrecemos añadir una escena de prueba rápida
       if (!context.mounted) return;
       controller.addVideoClip(
@@ -162,7 +162,6 @@ class EditorScreen extends StatelessWidget {
       );
       return;
     }
-    final file = picked.files.first;
     final path = file.path ?? '';
     final probe = await engineService.probeVideoFile(path);
     controller.addVideoClip(
@@ -175,15 +174,14 @@ class EditorScreen extends StatelessWidget {
   }
 
   Future<void> _pickAndAppendAudio(BuildContext context) async {
-    final picked = await FilePicker.platform.pickFiles(type: FileType.audio);
-    if (picked == null || picked.files.isEmpty) {
+    final file = await FilePicker.pickFile(type: FileType.audio);
+    if (file == null) {
       controller.addAudioTrackClip(
         title: 'Pista Ambiente',
         sourcePath: '',
       );
       return;
     }
-    final file = picked.files.first;
     controller.addAudioTrackClip(
       title: file.name,
       sourcePath: file.path ?? '',

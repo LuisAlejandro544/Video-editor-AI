@@ -44,21 +44,40 @@ jobs:
             exit 1
           fi
 
-          yes | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null 2>&1 || true
-          SDK_LIST="$("$SDKMANAGER" --sdk_root="$SDK_ROOT" --list)"
+          (yes || true) | "$SDKMANAGER" --sdk_root="$SDK_ROOT" --licenses >/dev/null 2>&1 || true
+          SDK_LIST="$("$SDKMANAGER" --sdk_root="$SDK_ROOT" --list 2>/dev/null || true)"
+          PKG_PATHS="$(echo "$SDK_LIST" | awk -F'|' 'NF >= 2 { gsub(/^[ \t]+|[ \t]+$/, "", $1); print $1 }')"
 
-          PLAT_PKG="$(echo "$SDK_LIST" | grep -oE 'platforms;android-[0-9]+' | sort -V | tail -n 1)"
-          BT_PKG="$(echo "$SDK_LIST" | grep -oE 'build-tools;[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)"
-          CMAKE_PKG="$(echo "$SDK_LIST" | grep -oE 'cmake;[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)"
-          NDK_PKG="$(echo "$SDK_LIST" | grep -oE 'ndk;[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)"
+          install_latest_sdk_pkg() {
+            local pattern="$1"
+            local candidates
+            candidates="$(echo "$PKG_PATHS" | grep -E "$pattern" | sort -Vr | uniq || true)"
+            for pkg in $candidates; do
+              echo "Instalando paquete Android SDK: $pkg"
+              if "$SDKMANAGER" --sdk_root="$SDK_ROOT" "$pkg"; then
+                return 0
+              fi
+              echo "Aviso: no se pudo instalar $pkg, probando versión anterior..."
+            done
+            return 1
+          }
 
-          echo "Instalando: $PLAT_PKG | $BT_PKG | $CMAKE_PKG | $NDK_PKG"
-          "$SDKMANAGER" --sdk_root="$SDK_ROOT" "$PLAT_PKG" "$BT_PKG" "$CMAKE_PKG" "$NDK_PKG"
+          install_latest_sdk_pkg '^platforms;android-[0-9]+$' || true
+          install_latest_sdk_pkg '^build-tools;[0-9]+\.[0-9]+\.[0-9]+$' || true
+          install_latest_sdk_pkg '^cmake;[0-9]+\.[0-9]+\.[0-9]+$' || true
+          install_latest_sdk_pkg '^ndk;[0-9]+\.[0-9]+\.[0-9]+$' || true
 
-          NDK_VER="${NDK_PKG#ndk;}"
-          CMAKE_VER="${CMAKE_PKG#cmake;}"
-          COMPILE_SDK="${PLAT_PKG#platforms;android-}"
+          PLAT_DIR="$(ls -1 "$SDK_ROOT/platforms" 2>/dev/null | grep -E '^android-[0-9]+$' | sort -V | tail -n 1)"
+          NDK_VER="$(ls -1 "$SDK_ROOT/ndk" 2>/dev/null | grep -E '^[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)"
+          CMAKE_VER="$(ls -1 "$SDK_ROOT/cmake" 2>/dev/null | grep -E '^[0-9]+\.[0-9]+\.[0-9]+' | sort -V | tail -n 1)"
+          COMPILE_SDK="${PLAT_DIR#android-}"
 
+          if [ -z "$COMPILE_SDK" ] || [ -z "$NDK_VER" ] || [ -z "$CMAKE_VER" ]; then
+            echo "Faltan componentes SDK tras sdkmanager: COMPILE_SDK=$COMPILE_SDK NDK=$NDK_VER CMAKE=$CMAKE_VER"
+            exit 1
+          fi
+
+          echo "SDK activo -> compileSdk=$COMPILE_SDK | ndk=$NDK_VER | cmake=$CMAKE_VER"
           echo "ANDROID_HOME=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_VERSION=$NDK_VER" >> "$GITHUB_ENV"
@@ -134,8 +153,6 @@ jobs:
               -DANDROID_STL=c++_shared \
               -DCMAKE_BUILD_TYPE=Release
             "$CMAKE_BIN" --build "mobile/.cmake-build/${ABI}" -j"$(nproc)"
-            mkdir -p "mobile/android/app/src/main/jniLibs/${ABI}"
-            cp -f "${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/$([ "$ABI" = "armeabi-v7a" ] && echo "arm-linux-androideabi" || echo "aarch64-linux-android")/libc++_shared.so" "mobile/android/app/src/main/jniLibs/${ABI}/"
           done
 
       - name: Build Rust engine (libvelocut_engine.so) for 32-bit & 64-bit
