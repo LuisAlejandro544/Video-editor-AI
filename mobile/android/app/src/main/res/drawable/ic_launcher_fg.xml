@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Descripción del archivo: Primer plano vectorial (emblema de corte/play) para VeloCut. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#00D2FF"
+        android:pathData="M38,32 L76,54 L38,76 Z" />
+    <path
+        android:fillColor="#FF4D6D"
+        android:pathData="M30,32 L36,32 L36,76 L30,76 Z" />
+</vector>

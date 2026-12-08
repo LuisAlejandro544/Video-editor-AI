@@ -1,0 +1,151 @@
+# Descripción del archivo:
+# Workflow de GitHub Actions con caché completo para compilar el APK Debug de
+# VeloCut desde la nube (sin PC).
+# 1) Descarga y cachea dependencias de Rust (`cargo fetch` + `Swatinem/rust-cache`),
+#    ejecuta `cargo clean`, `cargo check` y `cargo test`.
+# 2) Descarga y cachea dependencias C++ (FFmpeg 9.1 LGPL + CMake 3.22.1 + NDK r30).
+# 3) Compila C++23 (`libvelocut_ffmpeg.so`) y Rust 1.100.1 (`libvelocut_engine.so`)
+#    para 32-bit (`armeabi-v7a`) y 64-bit (`arm64-v8a`).
+# 4) Cachea Gradle y Flutter 3.50.2, ejecuta `flutter analyze` / `flutter test` y
+#    compila `flutter build apk --debug` subiendo el artefacto descargable.
+
+name: Build VeloCut Debug APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-debug-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle cache
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Setup Android SDK & NDK r30
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-37 build-tools;37.0.0 ndk;30.0.14904198 cmake;3.22.1'
+
+      - name: Install Rust 1.100.1 & Android targets
+        uses: dtolnay/rust-toolchain@1.100.1
+        with:
+          targets: armv7-linux-androideabi,aarch64-linux-android
+
+      - name: Cache Rust dependencies & cargo-ndk
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: mobile/rust
+
+      - name: Cache cargo-ndk binary
+        id: cache-cargo-ndk
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin/cargo-ndk
+          key: cargo-ndk-v3-${{ runner.os }}
+
+      - name: Download & install cargo-ndk
+        if: steps.cache-cargo-ndk.outputs.cache-hit != 'true'
+        run: cargo install cargo-ndk --locked
+
+      - name: Download Rust crate dependencies & run clean/check/test
+        working-directory: mobile/rust
+        run: |
+          cargo fetch
+          cargo clean
+          cargo check
+          cargo test
+
+      - name: Cache C++ FFmpeg 9.1 prebuilts (32-bit & 64-bit)
+        id: cache-ffmpeg
+        uses: actions/cache@v4
+        with:
+          path: |
+            mobile/native_ffmpeg/prebuilt
+            mobile/android/app/src/main/jniLibs
+          key: ffmpeg-9.1-avfilter-ndk30-armeabi-v7a-arm64-v8a-v2
+
+      - name: Download C++ build tools & compile FFmpeg 9.1 (LGPL)
+        if: steps.cache-ffmpeg.outputs.cache-hit != 'true'
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/30.0.14904198
+          FFMPEG_VERSION: "9.1"
+        run: |
+          sudo apt-get update && sudo apt-get install -y nasm yasm pkg-config make curl xz-utils
+          chmod +x mobile/scripts/build_ffmpeg_android.sh
+          ./mobile/scripts/build_ffmpeg_android.sh
+
+      - name: Cache C++23 CMake build artifacts
+        uses: actions/cache@v4
+        with:
+          path: mobile/.cmake-build
+          key: cmake-cpp23-v2-${{ hashFiles('mobile/native_ffmpeg/**') }}
+
+      - name: Build C++23 pure FFmpeg bridge via CMake (32-bit & 64-bit)
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/30.0.14904198
+        run: |
+          CMAKE_BIN="${ANDROID_SDK_ROOT}/cmake/3.22.1/bin/cmake"
+          for ABI in armeabi-v7a arm64-v8a; do
+            "$CMAKE_BIN" \
+              -S mobile/native_ffmpeg \
+              -B "mobile/.cmake-build/${ABI}" \
+              -DCMAKE_TOOLCHAIN_FILE="${ANDROID_NDK_HOME}/build/cmake/android.toolchain.cmake" \
+              -DANDROID_ABI="${ABI}" \
+              -DANDROID_PLATFORM=android-24 \
+              -DANDROID_STL=c++_shared \
+              -DCMAKE_BUILD_TYPE=Release
+            "$CMAKE_BIN" --build "mobile/.cmake-build/${ABI}" -j"$(nproc)"
+            mkdir -p "mobile/android/app/src/main/jniLibs/${ABI}"
+            cp -f "${ANDROID_NDK_HOME}/toolchains/llvm/prebuilt/linux-x86_64/sysroot/usr/lib/$([ "$ABI" = "armeabi-v7a" ] && echo "arm-linux-androideabi" || echo "aarch64-linux-android")/libc++_shared.so" "mobile/android/app/src/main/jniLibs/${ABI}/"
+          done
+
+      - name: Build Rust 1.100.1 engine (libvelocut_engine.so) for 32-bit & 64-bit
+        working-directory: mobile/rust
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/30.0.14904198
+        run: |
+          cargo ndk \
+            -t armeabi-v7a \
+            -t arm64-v8a \
+            -p 24 \
+            -o ../android/app/src/main/jniLibs \
+            build --release
+
+      - name: Setup Flutter 3.50.2 (cached)
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.2'
+          channel: 'stable'
+          cache: true
+
+      - name: Download Flutter dependencies, analyze & test
+        working-directory: mobile
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
+      - name: Build Universal Debug APK (32-bit + 64-bit)
+        working-directory: mobile
+        env:
+          ANDROID_NDK_VERSION: "30.0.14904198"
+        run: flutter build apk --debug
+
+      - name: Upload VeloCut Debug APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: VeloCut-universal-debug-apk
+          path: mobile/build/app/outputs/flutter-apk/app-debug.apk

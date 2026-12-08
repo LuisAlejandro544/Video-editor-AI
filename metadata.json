@@ -1,0 +1,6 @@
+{
+  "name": "VeloCut",
+  "description": "Mobile video editor built with Flutter, Dart, Rust, and pure C++ FFmpeg, with a minimal Hello World web entry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

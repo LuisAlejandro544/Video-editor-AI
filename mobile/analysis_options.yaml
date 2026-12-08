@@ -1,0 +1,18 @@
+# Descripción del archivo:
+# Reglas de análisis estático para Dart 3.14 y Flutter 3.50 usando flutter_lints.
+# Activa tipado estricto para prevenir errores en tiempo de ejecución en móvil.
+
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  language:
+    strict-casts: true
+    strict-inference: true
+    strict-raw-types: true
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    avoid_print: true
+    use_key_in_widget_constructors: true

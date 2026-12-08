@@ -1,0 +1,32 @@
+# Descripción del archivo:
+# Manifiesto de dependencias de Flutter 3.50.2 / Dart 3.14.2 para VeloCut.
+# Todas las dependencias usan licencias permisivas (MIT / BSD-3-Clause)
+# sin obligaciones copyleft ni servicios exclusivos de Google Play.
+
+name: velocut_editor
+description: "Editor de video móvil modular impulsado por Flutter, Rust y FFmpeg puro en C++."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.14.0
+  flutter: ">=3.50.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.0.0
+  cupertino_ui: ^1.0.0
+  ffi: ^2.1.3
+  path_provider: ^2.1.5
+  file_picker: ^10.1.0
+  permission_handler: ^12.0.0
+  video_player: ^2.9.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
