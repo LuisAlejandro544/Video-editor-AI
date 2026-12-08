@@ -29,12 +29,15 @@ android {
         versionName = flutter.versionName
 
         ndk {
-            // Soporte explícito para dispositivos ARM de 32 bits y 64 bits
-            abiFilters += listOf("armeabi-v7a", "arm64-v8a")
+            // Soporte explícito únicamente para dispositivos ARM de 32 bits y 64 bits
+            abiFilters.clear()
+            abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
         }
 
         externalNativeBuild {
             cmake {
+                abiFilters.clear()
+                abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
                 cppFlags += listOf("-std=c++23", "-O3")
                 arguments += listOf("-DANDROID_STL=c++_shared")
             }
@@ -49,6 +52,12 @@ android {
     }
 
     buildTypes {
+        debug {
+            ndk {
+                abiFilters.clear()
+                abiFilters.addAll(listOf("armeabi-v7a", "arm64-v8a"))
+            }
+        }
         release {
             // Firma de prueba para instalación directa en teléfono/Uptodown si no
             // se configura un keystore privado mediante variables de entorno.
