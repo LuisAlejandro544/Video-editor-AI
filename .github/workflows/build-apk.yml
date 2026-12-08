@@ -173,20 +173,27 @@ jobs:
           channel: 'stable'
           cache: true
 
-      - name: Ensure Gradle wrapper exists in mobile/android
-        working-directory: mobile/android
-        run: |
-          if [ ! -f ./gradlew ]; then
-            gradle wrapper --gradle-version 9.5.0
-            chmod +x ./gradlew
-          fi
-
       - name: Download Flutter dependencies, analyze & test
         working-directory: mobile
         run: |
           flutter pub get
           flutter analyze
           flutter test
+
+      - name: Ensure local.properties & Gradle wrapper exist in mobile/android
+        working-directory: mobile/android
+        run: |
+          cat > local.properties <<EOF
+          sdk.dir=${ANDROID_SDK_ROOT}
+          flutter.sdk=${FLUTTER_ROOT}
+          flutter.buildMode=debug
+          flutter.versionName=0.1.0
+          flutter.versionCode=1
+          EOF
+          if [ ! -f ./gradlew ]; then
+            gradle wrapper --gradle-version 9.5.0
+            chmod +x ./gradlew
+          fi
 
       - name: Build Universal Debug APK (32-bit + 64-bit)
         working-directory: mobile
