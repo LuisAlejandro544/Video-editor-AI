@@ -82,6 +82,8 @@ jobs:
           echo "ANDROID_SDK_ROOT=$SDK_ROOT" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_VERSION=$NDK_VER" >> "$GITHUB_ENV"
           echo "ANDROID_NDK_HOME=$SDK_ROOT/ndk/$NDK_VER" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK_ROOT=$SDK_ROOT/ndk/$NDK_VER" >> "$GITHUB_ENV"
+          echo "ANDROID_NDK=$SDK_ROOT/ndk/$NDK_VER" >> "$GITHUB_ENV"
           echo "ANDROID_CMAKE_VERSION=$CMAKE_VER" >> "$GITHUB_ENV"
           echo "CMAKE_BIN=$SDK_ROOT/cmake/$CMAKE_VER/bin/cmake" >> "$GITHUB_ENV"
           echo "ANDROID_COMPILE_SDK=$COMPILE_SDK" >> "$GITHUB_ENV"
@@ -161,7 +163,7 @@ jobs:
           cargo ndk \
             -t armeabi-v7a \
             -t arm64-v8a \
-            -p 24 \
+            --platform 24 \
             -o ../android/app/src/main/jniLibs \
             build --release
 
